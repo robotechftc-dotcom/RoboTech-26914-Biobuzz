@@ -15,5 +15,5 @@ public class ShooterCostants {
     @EasyTunable(min=0, max=1) public static double kP = 0.0007;
     @EasyTunable(min=0, max=1) public static double kS = 0.06;
     @EasyTunable(min=0, max=1) public static double kV = 0.00017;
-    @EasyTunable(min=0, max=6000) public static double RPMtest = 3000;
+    @EasyTunable(min=0, max=6000) public static double RPMtest = 3800;
 }
