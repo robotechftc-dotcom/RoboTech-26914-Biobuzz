@@ -17,8 +17,8 @@ public class Turret {
                 .addState("INIT", 0.28);
     }
     public void INIT() {tureti.setState("INIT");}
-    public void low() {tureti.setAngle(45);}
+    public void low() {tureti.setAngle(10.8);}
     public void mid() {tureti.setAngle(100.8);}
-    public void high() {tureti.setAngle(135);}
+    public void high() {tureti.setAngle(180.8);}
     public double getpos() {return tureti.getPosition();}
 }
