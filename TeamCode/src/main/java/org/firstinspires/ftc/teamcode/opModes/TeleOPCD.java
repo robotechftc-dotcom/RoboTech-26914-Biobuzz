@@ -46,7 +46,7 @@ public class TeleOPCD extends OpMode {
             intake.setBackPower(pad.rightTrigger());
         }
 
-        intake.setTravaOpen(!pad.a());
+        //intake.setTravaOpen(!pad.a());
         if (pad.a()) { intake.setAllPower(1); backA = true; }
 
         intake.setDumperOpen(pad.yToggle());

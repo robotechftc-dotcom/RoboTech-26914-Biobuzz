@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
@@ -20,12 +21,15 @@ public class teleOP extends OpMode {
     private Shooter shooter;
     private Turret turret;
     private EasyGamepad pad;
+
+    private Limelight lime;
     private boolean backA = true, first = true;
 
     @Override
     public void init() {
 
         follower = Constants.create(hardwareMap);
+        lime = new Limelight(hardwareMap);
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
         pad = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, true).setToggle(EasyGamepad.Button.Y, true); // shooter começa ligado e o dumper começa para cima
@@ -52,7 +56,7 @@ public class teleOP extends OpMode {
             intake.setBackPower(pad.rightTrigger());
         }
 
-        intake.setTravaOpen(!pad.a());
+        //intake.setTravaOpen(!pad.a());
         if (pad.a()) { intake.setAllPower(1); backA = true; }
 
         intake.setDumperOpen(pad.yToggle());
@@ -66,6 +70,8 @@ public class teleOP extends OpMode {
 
         telemetry.addData("RPM shooter",shooter.getRPM());
         telemetry.addData("turret pos", turret.getpos());
+        telemetry.addData("BlueHiveCima", lime.BlueHive());
+        telemetry.addData("RedHiveCima", lime.RedHive());
 
         telemetry.update();
         follower.update();

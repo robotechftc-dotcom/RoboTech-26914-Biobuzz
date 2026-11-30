@@ -27,9 +27,9 @@ public class Intake{
         motorIntake1 = new EasyMotor(hardwareMap, "INT1"); //declaramos os motores individuais
         motorIntake2 = new EasyMotor(hardwareMap, "INT2").reverse();
         Intake = new EasyMotorGroup(motorIntake1, motorIntake2); //vi que estavam -1, então declaramos todos como reverso.
-        Blocker = new EasyServo(hardwareMap, "INTtrava")
-                .addState("Aberto", 1) //adicionamos estados abertos e fechados
-                .addState("Fechado", 0);
+        //Blocker = new EasyServo(hardwareMap, "INTtrava")
+        //        .addState("Aberto", 0.5) //adicionamos estados abertos e fechados
+        //        .addState("Fechado", 0.5);
         Dumper = new EasyServo(hardwareMap, "Dumper")
                 .addState("Aberto", 1)
                 .addState("Fechado", 0);
@@ -42,9 +42,9 @@ public class Intake{
     public void setInPower(double vel) {motorIntake1.setPower(vel);}
     public void setBackPower(double vel) {motorIntake2.setPower(vel);}
 
-    public void setTravaOpen(boolean est){
-        Blocker.setState(est ? "Aberto" : "Fechado");
-    } //recomendo depois saberem usar desta forma: se est é verdadeiro, o estado é aberto, se não, fechado. menor e mais fácil de entender
+    //public void setTravaOpen(boolean est){
+    //    Blocker.setState(est ? "Aberto" : "Fechado");
+    //} //recomendo depois saberem usar desta forma: se est é verdadeiro, o estado é aberto, se não, fechado. menor e mais fácil de entender
 
     public void setDumperOpen(boolean est) {
         Dumper.setState(est ? "Aberto" : "Fechado");

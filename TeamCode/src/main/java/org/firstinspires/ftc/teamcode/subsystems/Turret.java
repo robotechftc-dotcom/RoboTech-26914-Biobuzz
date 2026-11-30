@@ -14,11 +14,11 @@ public class Turret {
         rght = new EasyServo(hardwareMap, "rght", 360.0);
         tureti = new EasyServoGroup(lft, rght)
 
-                .addState("INIT", 0.31);
+                .addState("INIT", 0.43);
     }
     public void INIT() {tureti.setState("INIT");}
-    public void low() {tureti.setAngle(21.6);}
-    public void mid() {tureti.setAngle(111.6);}
-    public void high() {tureti.setAngle(201.6);}
+    public void low() {tureti.setAngle(64.8);}
+    public void mid() {tureti.setAngle(154.8);}
+    public void high() {tureti.setAngle(244.8);}
     public double getpos() {return tureti.getPosition();}
 }
