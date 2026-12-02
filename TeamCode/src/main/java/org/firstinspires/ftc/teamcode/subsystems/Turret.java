@@ -20,5 +20,8 @@ public class Turret {
     public void low() {tureti.setAngle(64.8);}
     public void mid() {tureti.setAngle(154.8);}
     public void high() {tureti.setAngle(244.8);}
-    public double getpos() {return tureti.getPosition();}
+    public double getPos() {return tureti.getPosition();}
+    public void setPos(double a) {tureti.setPosition(a);}
+    public double getAngle() {return tureti.getAngle();}
+    public void setAngle(double a) {tureti.setAngle(a);}
 }
