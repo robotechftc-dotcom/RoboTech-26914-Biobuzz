@@ -15,7 +15,7 @@ public class testqualquerUseparatestaralgo extends OpMode {
     private Turret turret;
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
-    private final Pose startPose = p.of(0, 0, 0);
+    private final Pose startPose = p.of(51, 2, 90);
 
     @Override
     public void init() {
@@ -45,9 +45,9 @@ public class testqualquerUseparatestaralgo extends OpMode {
         turret.setPos(a);
         telemetry.addData("PoseX", follower.pose().x());
         telemetry.addData("PoseY", follower.pose().y());
-        telemetry.addData("PoseH", follower.pose().heading());
+        telemetry.addData("PoseH", Math.toDegrees(follower.pose().heading()));
 
-        //turret.mirarRed();
+        turret.mirarRed(follower);
 
         telemetry.update();
         follower.update();
