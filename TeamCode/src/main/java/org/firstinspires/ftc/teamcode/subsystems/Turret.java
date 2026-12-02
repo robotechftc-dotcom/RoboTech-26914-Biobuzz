@@ -24,4 +24,11 @@ public class Turret {
     public void setPos(double a) {tureti.setPosition(a);}
     public double getAngle() {return tureti.getAngle();}
     public void setAngle(double a) {tureti.setAngle(a);}
+
+    public void mirarRed() {
+
+    }
+    public void mirarBlue() {
+
+    }
 }
