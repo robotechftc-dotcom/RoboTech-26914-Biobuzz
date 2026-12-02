@@ -2,7 +2,9 @@ package org.firstinspires.ftc.teamcode.opModes;
 
 import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.RPMtest;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -17,6 +19,7 @@ import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
 public class teleOP extends OpMode {
 
     private Follower follower;
+    private final PoseFactory p = PoseFactory.degrees();
     private Intake intake;
     private Shooter shooter;
     private Turret turret;
@@ -24,6 +27,7 @@ public class teleOP extends OpMode {
 
     private Limelight lime;
     private boolean backA = true, first = true;
+    private final Pose startPose = p.of(24, 24, 0);
 
     @Override
     public void init() {
@@ -32,8 +36,9 @@ public class teleOP extends OpMode {
         lime = new Limelight(hardwareMap);
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
-        pad = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, true).setToggle(EasyGamepad.Button.Y, true); // shooter começa ligado e o dumper começa para cima
+        pad = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, true).setToggle(EasyGamepad.Button.Y, false); // shooter começa ligado e o dumper começa para cima
         turret = new Turret(hardwareMap);
+        follower.setPose(startPose);
         turret.INIT();
 
     }
@@ -68,8 +73,9 @@ public class teleOP extends OpMode {
         else if (pad.dpadRight()) turret.low();
         else if (pad.dpadDown()) turret.mid();
 
+        telemetry.addData("Pose", follower.pose());
         telemetry.addData("RPM shooter",shooter.getRPM());
-        telemetry.addData("turret pos", turret.getpos());
+        telemetry.addData("turret pos", turret.getPos());
         telemetry.addData("BlueHiveCima", lime.BlueHive());
         telemetry.addData("RedHiveCima", lime.RedHive());
 
