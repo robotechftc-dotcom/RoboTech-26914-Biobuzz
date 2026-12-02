@@ -19,17 +19,21 @@ public class Turret {
         follower = Constants.create(hardwareMap);
         lft = new EasyServo(hardwareMap, "lft", 360.0);
         rght = new EasyServo(hardwareMap, "rght", 360.0);
-        tureti = new EasyServoGroup(lft, rght)
-                .addState("INIT", 0.5);
+        tureti = new EasyServoGroup(lft, rght);
     }
-    public void INIT() {tureti.setState("INIT");}
+    public void INIT() {tureti.setPosition(0.5);}
     public void low() {tureti.setAngle(64.8);}
     public void mid() {tureti.setAngle(180);}
     public void high() {tureti.setAngle(244.8);}
-    public double getPos() {return tureti.getPosition();}
+    public double getPos() {return lft.getPosition();}
     public void setPos(double a) {tureti.setPosition(a);}
     public double getAngle() {return tureti.getAngle();}
     public void setAngle(double a) {tureti.setAngle(a+180);}
+    public double normalizeAngle(double angle) {
+        while (angle > 180) angle -= 360;
+        while (angle < -180) angle += 360;
+        return angle;
+    }
 
     public void mirarRed() {
         double alvoX;
@@ -39,12 +43,12 @@ public class Turret {
         double robotH = follower.pose().heading();
 
         if (robotX > 70.75) {
-            alvoX = 65.75;
-            alvoY = 75.75;
+            alvoX = 50.7;
+            alvoY = 77.1;
             // n calibrei ainda, numeros de exemplo
         } else {
-           alvoX = 65.75;
-           alvoY = 65.75;
+           alvoX = 50.7;
+           alvoY = 48;
             // n calibrei ainda, numeros de exemplo
         }
         double X = alvoX - robotX;
@@ -52,10 +56,11 @@ public class Turret {
 
         double Rad = Math.atan2(Y, X);
         double Ang = Math.toDegrees(Rad - robotH);
+        Ang = normalizeAngle(Ang);
 
         // ou -ang
         // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
-        tureti.setAngle(Ang);
+        tureti.setAngle(-Ang);
     }
     public void mirarBlue() {
         double alvoX;
@@ -65,12 +70,12 @@ public class Turret {
         double robotH = follower.pose().heading();
 
         if (robotX > 70.75) {
-            alvoX = 75.75;
-            alvoY = 75.75;
+            alvoX = 77;
+            alvoY = 77.1;
             // n calibrei ainda, numeros de exemplo
         } else {
-            alvoX = 75.75;
-            alvoY = 65.75;
+            alvoX = 77;
+            alvoY = 77.1;
             // n calibrei ainda, numeros de exemplo
         }
         double X = alvoX - robotX;
@@ -78,12 +83,11 @@ public class Turret {
 
         double Rad = Math.atan2(Y, X);
         double Ang = Math.toDegrees(Rad - robotH);
-        if(Ang > 180) {Ang -= 360;}
-        if(Ang < -180) {Ang += 360;}
+        Ang = normalizeAngle(Ang);
 
 
         // ou -ang
         // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
-        tureti.setAngle(Ang);
+        tureti.setAngle(-Ang);
     }
 }

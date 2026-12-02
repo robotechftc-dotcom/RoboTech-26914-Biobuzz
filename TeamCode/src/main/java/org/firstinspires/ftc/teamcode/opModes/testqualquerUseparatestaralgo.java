@@ -5,13 +5,10 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
-import dev.easyfamily.EasyStack.hardware.Motors.EasyMotor;
 
 @TeleOp
 public class testqualquerUseparatestaralgo extends OpMode {
@@ -32,10 +29,25 @@ public class testqualquerUseparatestaralgo extends OpMode {
 
     @Override
     public void loop() {
-        telemetry.addData("Pose", follower.pose());
-        telemetry.addData("turret pos", turret.getPos());
+        double a = 0;
+        if(gamepad1.dpadDownWasPressed()) {
+            a=-0.5;
+        }
+        else if(gamepad1.dpadUpWasPressed()) {
+            a=+0.5;
+        }
+        else if(gamepad1.dpadLeftWasPressed()) {
+            a=-0.1;
+        }
+        else if(gamepad1.dpadRightWasPressed()) {
+            a=+0.1;
+        }
+        turret.setPos(a);
+        telemetry.addData("PoseX", follower.pose().x());
+        telemetry.addData("PoseY", follower.pose().y());
+        telemetry.addData("PoseH", follower.pose().heading());
 
-        turret.mirarRed();
+        //turret.mirarRed();
 
         telemetry.update();
         follower.update();
