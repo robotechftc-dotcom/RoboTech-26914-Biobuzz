@@ -18,7 +18,7 @@ public class testqualquerUseparatestaralgo extends OpMode {
     private Turret turret;
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
-    private final Pose startPose = p.of(24, 24, 0);
+    private final Pose startPose = p.of(0, 0, 0);
 
     @Override
     public void init() {

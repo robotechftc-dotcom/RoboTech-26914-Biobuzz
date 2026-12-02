@@ -32,8 +32,8 @@ public class Turret {
     public void setAngle(double a) {tureti.setAngle(a+180);}
 
     public void mirarRed() {
-        double alvoX = 20;
-        double alvoY = 0;
+        double alvoX;
+        double alvoY;
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
         double robotH = follower.pose().heading();
@@ -51,17 +51,16 @@ public class Turret {
         double Y = alvoY - robotY;
 
         double RadRel = Math.atan2(Y, X);
-        double Rad = RadRel - robotH;
+        double Rad = RadRel;// - (robotH + 90);
         double Ang = Math.toDegrees(Rad);
 
         // ou -ang
         // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
         tureti.setAngle(Ang);
-
     }
     public void mirarBlue() {
-        double alvoX = 20;
-        double alvoY = 0;
+        double alvoX;
+        double alvoY;
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
         double robotH = follower.pose().heading();
@@ -79,12 +78,11 @@ public class Turret {
         double Y = alvoY - robotY;
 
         double RadRel = Math.atan2(Y, X);
-        double Rad = RadRel - (robotH + 90);
+        double Rad = RadRel;// - (robotH + 90);
         double Ang = Math.toDegrees(Rad);
 
         // ou -ang
         // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
         tureti.setAngle(Ang);
-
     }
 }
