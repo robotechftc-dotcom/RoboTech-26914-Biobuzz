@@ -25,6 +25,7 @@ public class testqualquerUseparatestaralgo extends OpMode {
         follower = Constants.create(hardwareMap);
         turret = new Turret(hardwareMap);
         follower.setPose(startPose);
+        follower.update();
         turret.INIT();
 
     }

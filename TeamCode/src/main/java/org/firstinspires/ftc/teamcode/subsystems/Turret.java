@@ -51,7 +51,7 @@ public class Turret {
         double Y = alvoY - robotY;
 
         double Rad = Math.atan2(Y, X);
-        double Ang = Math.toDegrees(Rad) - robotH;
+        double Ang = Math.toDegrees(Rad - robotH);
 
         // ou -ang
         // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
@@ -77,7 +77,7 @@ public class Turret {
         double Y = alvoY - robotY;
 
         double Rad = Math.atan2(Y, X);
-        double Ang = Math.toDegrees(Rad) - robotH;
+        double Ang = Math.toDegrees(Rad - robotH);
         if(Ang > 180) {Ang -= 360;}
         if(Ang < -180) {Ang += 360;}
 
