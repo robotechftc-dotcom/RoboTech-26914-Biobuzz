@@ -29,6 +29,7 @@ public class Shooter {
     public EasyPIDFCoefficients pidfCoefficients;
     public EasyFFCoefficients ffCoefficients;
     public EasyFFController ffController;
+    private EasyInterpLUT shooterTable;
 
     public Shooter(HardwareMap hardwareMap) {
         ffCoefficients = new EasyFFCoefficients(kS, kV);
@@ -48,25 +49,59 @@ public class Shooter {
                 .setVelocityFF(ffController)
                 .stopAndResetEncoder();
     }
-    public void atirarBlue(Follower follower) {
-        double alvoX = 77;
-        double alvoY = 77.1;
+    public double atirarBlue(Follower follower) {
+        double alvoX;
+        double alvoY;
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
+        if (robotY > 70.75) {
+            alvoX = 77;
+            alvoY = 77.1;
+        } else {
+            alvoX = 77;
+            alvoY = 77.1;
+        }
 
         double deltaX = alvoX - robotX;
         double deltaY = alvoY - robotY;
         double distanciaAteAlvo = Math.hypot(deltaX, deltaY);
+        return distanciaAteAlvo;
     }
-    public void atirarRed(Follower follower) {
-        double alvoX = 50.7;
-        double alvoY = 77.1;
+    public double atirarRed(Follower follower) {
+        double alvoX;
+        double alvoY;
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
+        if (robotY > 70.75) {
+            alvoX = 50.7;
+            alvoY = 77.1;
+        } else {
+            alvoX = 50.7;
+            alvoY = 48;
+        }
 
         double deltaX = alvoX - robotX;
         double deltaY = alvoY - robotY;
         double distanciaAteAlvo = Math.hypot(deltaX, deltaY);
+        return distanciaAteAlvo;
+    }
+    public void interplut(){
+        shooterTable = new EasyInterpLUT();
+        shooterTable.add(0, 0);
+        shooterTable.add(0, 0);
+        shooterTable.add(0, 0);
+        shooterTable.createLUT();
+    }
+    private double distanciaParaRPM(double distancia) {
+        return shooterTable.get(distancia);
+    }
+
+    public double getRPMRed(Follower follower) {
+        return distanciaParaRPM(atirarRed(follower));
+    }
+
+    public double getRPMBlue(Follower follower) {
+        return distanciaParaRPM(atirarBlue(follower));
     }
     public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }
     //public double getRPM() { return shooterGroup.getRPM(); }
