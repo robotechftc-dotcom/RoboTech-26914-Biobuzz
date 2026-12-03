@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
 import dev.easyfamily.EasyStack.hardware.Servo.EasyServo;
 import dev.easyfamily.EasyStack.hardware.Servo.EasyServoGroup;
 
@@ -11,15 +13,20 @@ public class Turret {
     public EasyServo lft;
     public EasyServo rght;
     EasyServoGroup tureti;
-    double alvoX;
-    double alvoY;
-
 
     public Turret(HardwareMap hardwareMap) {
         lft = new EasyServo(hardwareMap, "lft", 360.0);
         rght = new EasyServo(hardwareMap, "rght", 360.0);
         tureti = new EasyServoGroup(lft, rght);
     }
+    public void INIT() {tureti.setPosition(0.5);}
+    public void low() {tureti.setAngle(64.8);}
+    public void mid() {tureti.setAngle(180);}
+    public void high() {tureti.setAngle(244.8);}
+    public double getPos() {return lft.getPosition();}
+    public void setPos(double a) {tureti.setPosition(a);}
+    public double getAngle() {return tureti.getAngle();}
+    public void setAngle(double a) {tureti.setPosition(0.5-(a / 360));}
     public double normalizeAngle(double angle) {
         if (angle > 180) angle -= 360;
         if (angle < -180) angle += 360;
@@ -27,6 +34,8 @@ public class Turret {
     }
 
     public void mirarRed(Follower follower) {
+        double alvoX;
+        double alvoY;
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
         double robotH = follower.pose().heading();
@@ -55,6 +64,8 @@ public class Turret {
     }
     public void mirarBlue(Follower follower) {
         Double lasti = 0.0;
+        double alvoX;
+        double alvoY;
         follower.update();
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
@@ -80,17 +91,10 @@ public class Turret {
         double Ang = Math.toDegrees(Rad - robotH);
         Ang = normalizeAngle(Ang);
 
+
         // ou -ang
         // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
         tureti.setAngle(Ang + lasti / 2);
         lasti = Ang;
     }
-    public void INIT() {tureti.setPosition(0.5);}
-    public void low() {tureti.setAngle(64.8);}
-    public void mid() {tureti.setAngle(180);}
-    public void high() {tureti.setAngle(244.8);}
-    public double getPos() {return lft.getPosition();}
-    public void setPos(double a) {tureti.setPosition(a);}
-    public double getAngle() {return tureti.getAngle();}
-    public void setAngle(double a) {tureti.setPosition(0.5-(a / 360));}
 }
