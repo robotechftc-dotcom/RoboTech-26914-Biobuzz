@@ -15,7 +15,7 @@ public class testqualquerUseparatestaralgo extends OpMode {
     private Turret turret;
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
-    private final Pose startPose = p.of(51, 2, 90);
+    private final Pose startPose = p.of(0, 0, 0);
 
     @Override
     public void init() {
@@ -23,26 +23,12 @@ public class testqualquerUseparatestaralgo extends OpMode {
         turret = new Turret(hardwareMap);
         follower.setPose(startPose);
         follower.update();
-        turret.INIT();
+        //turret.INIT();
 
     }
 
     @Override
     public void loop() {
-        double a = 0;
-        if(gamepad1.dpadDownWasPressed()) {
-            a=-0.5;
-        }
-        else if(gamepad1.dpadUpWasPressed()) {
-            a=+0.5;
-        }
-        else if(gamepad1.dpadLeftWasPressed()) {
-            a=-0.1;
-        }
-        else if(gamepad1.dpadRightWasPressed()) {
-            a=+0.1;
-        }
-        turret.setPos(a);
         telemetry.addData("PoseX", follower.pose().x());
         telemetry.addData("PoseY", follower.pose().y());
         telemetry.addData("PoseH", Math.toDegrees(follower.pose().heading()));
@@ -51,6 +37,5 @@ public class testqualquerUseparatestaralgo extends OpMode {
 
         telemetry.update();
         follower.update();
-
     }
 }

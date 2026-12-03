@@ -10,23 +10,32 @@ import dev.easyfamily.EasyStack.hardware.Servo.EasyServoGroup;
 
 public class Turret {
 
-    public EasyServo lft;
+    //public EasyServo lft;
     public EasyServo rght;
-    EasyServoGroup tureti;
+    //EasyServoGroup tureti;
+
+    Double lasti = 0.0;
+
+    public final double ppd = (0.755 - 0.5) / (90 - 0);
 
     public Turret(HardwareMap hardwareMap) {
-        lft = new EasyServo(hardwareMap, "lft", 360.0);
-        rght = new EasyServo(hardwareMap, "rght", 360.0);
-        tureti = new EasyServoGroup(lft, rght);
+        //lft = new EasyServo(hardwareMap, "lft", 360.0).reverse();
+        rght = new EasyServo(hardwareMap, "lft", 360.0);
+        //tureti = new EasyServoGroup(lft, rght);
     }
-    public void INIT() {tureti.setPosition(0.5);}
-    public void low() {tureti.setAngle(64.8);}
-    public void mid() {tureti.setAngle(180);}
-    public void high() {tureti.setAngle(244.8);}
-    public double getPos() {return lft.getPosition();}
-    public void setPos(double a) {tureti.setPosition(a);}
-    public double getAngle() {return tureti.getAngle();}
-    public void setAngle(double a) {tureti.setPosition(0.5-(a / 360));}
+    public void INIT() {
+        //lft.setPosition(0.5);
+        rght.setPosition(0.5);}
+    //public double getPos() {return lft.getPosition();}
+    public void setPos(double a) {
+        //lft.setPosition(a);
+        rght.setPosition(a);}
+   // public double getAngle() {return tureti.getAngle();}
+    //public void setAngle(double a) {tureti.setPosition(a);}
+    public void setFinal(double a) {
+        a = normalizeAngle(a);
+        setPos(0.5 + ppd * a);
+    }
     public double normalizeAngle(double angle) {
         if (angle > 180) angle -= 360;
         if (angle < -180) angle += 360;
@@ -56,17 +65,12 @@ public class Turret {
 
         double Rad = Math.atan2(Y, X);
         double Ang = Math.toDegrees(Rad - robotH);
-        Ang = normalizeAngle(Ang);
 
-        // ou -ang
-        // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
-        tureti.setAngle(Ang);
+        setFinal(Ang);
     }
     public void mirarBlue(Follower follower) {
-        Double lasti = 0.0;
         double alvoX;
         double alvoY;
-        follower.update();
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
         double robotH = follower.pose().heading();
@@ -89,12 +93,8 @@ public class Turret {
 
         double Rad = Math.atan2(Y, X);
         double Ang = Math.toDegrees(Rad - robotH);
-        Ang = normalizeAngle(Ang);
 
 
-        // ou -ang
-        // a depender do 0 da turret a gente faz igual la em cima somando algo para ficar no 0
-        tureti.setAngle(Ang + lasti / 2);
-        lasti = Ang;
+        setFinal(Ang);
     }
 }

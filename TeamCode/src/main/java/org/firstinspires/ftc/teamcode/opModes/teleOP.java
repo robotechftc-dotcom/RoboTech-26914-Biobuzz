@@ -69,13 +69,9 @@ public class teleOP extends EasyOpMode {
         if (!first && intake.getAmp() > 5) backA = false;
         first = false;
 
-        if (pad.dpadLeft()) turret.high();
-        else if (pad.dpadRight()) turret.low();
-        else if (pad.dpadDown()) turret.mid();
-
         telemetry.addData("Pose", follower.pose());
         telemetry.addData("RPM shooter",shooter.getRPM());
-        telemetry.addData("turret pos", turret.getPos());
+        //telemetry.addData("turret pos", turret.getPos());
         telemetry.addData("BlueHiveCima", lime.BlueHive());
         telemetry.addData("RedHiveCima", lime.RedHive());
 
