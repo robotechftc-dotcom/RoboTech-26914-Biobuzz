@@ -8,6 +8,7 @@ import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostan
 import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.kV;
 
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import dev.easyfamily.EasyStack.control.EasyPIDFCoefficients;
@@ -17,6 +18,7 @@ import dev.easyfamily.EasyStack.feedforward.EasyFFController;
 import dev.easyfamily.EasyStack.hardware.Motors.EasyMotor;
 import dev.easyfamily.EasyStack.hardware.Motors.EasyMotorGroup;
 import dev.easyfamily.EasyStack.hardware.Motors.EasyMotorType;
+import dev.easyfamily.EasyStack.util.EasyInterpLUT;
 
 
 public class Shooter {
@@ -46,7 +48,26 @@ public class Shooter {
                 .setVelocityFF(ffController)
                 .stopAndResetEncoder();
     }
-    //public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }
+    public void atirarBlue(Follower follower) {
+        double alvoX = 77;
+        double alvoY = 77.1;
+        double robotX = follower.pose().x();
+        double robotY = follower.pose().y();
+
+        double deltaX = alvoX - robotX;
+        double deltaY = alvoY - robotY;
+        double distanciaAteAlvo = Math.hypot(deltaX, deltaY);
+    }
+    public void atirarRed(Follower follower) {
+        double alvoX = 50.7;
+        double alvoY = 77.1;
+        double robotX = follower.pose().x();
+        double robotY = follower.pose().y();
+
+        double deltaX = alvoX - robotX;
+        double deltaY = alvoY - robotY;
+        double distanciaAteAlvo = Math.hypot(deltaX, deltaY);
+    }
     public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }
     //public double getRPM() { return shooterGroup.getRPM(); }
     public double getRPM() { return shooterGroup.getRPM(); }
