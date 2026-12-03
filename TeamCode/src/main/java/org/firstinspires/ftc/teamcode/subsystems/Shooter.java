@@ -92,17 +92,6 @@ public class Shooter {
         shooterTable.add(0, 0);
         shooterTable.createLUT();
     }
-    private double distanciaParaRPM(double distancia) {
-        return shooterTable.get(distancia);
-    }
-
-    public double getRPMRed(Follower follower) {
-        return distanciaParaRPM(atirarRed(follower));
-    }
-
-    public double getRPMBlue(Follower follower) {
-        return distanciaParaRPM(atirarBlue(follower));
-    }
     public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }
     //public double getRPM() { return shooterGroup.getRPM(); }
     public double getRPM() { return shooterGroup.getRPM(); }
