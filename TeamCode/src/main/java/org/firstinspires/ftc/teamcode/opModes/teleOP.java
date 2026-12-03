@@ -5,7 +5,6 @@ import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostan
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -14,9 +13,10 @@ import org.firstinspires.ftc.teamcode.subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
+import dev.easyfamily.EasyStack.opmode.EasyOpMode;
 
 @TeleOp(name = "TeleOp")
-public class teleOP extends OpMode {
+public class teleOP extends EasyOpMode {
 
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
@@ -30,7 +30,7 @@ public class teleOP extends OpMode {
     private final Pose startPose = p.of(24, 24, 0);
 
     @Override
-    public void init() {
+    public void initialize() {
 
         follower = Constants.create(hardwareMap);
         lime = new Limelight(hardwareMap);
@@ -44,7 +44,7 @@ public class teleOP extends OpMode {
     }
 
     @Override
-    public void loop() {
+    public void onUpdate() {
         pad.update(); // obrigatório no início de todo loop
 
         follower.manual(pad.leftStickY() * 1, pad.leftStickX() * 1, pad.rightStickX() * 1);
