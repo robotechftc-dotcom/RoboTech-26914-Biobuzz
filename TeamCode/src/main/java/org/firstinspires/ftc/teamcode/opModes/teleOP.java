@@ -49,7 +49,7 @@ public class teleOP extends EasyOpMode {
 
         follower.manual(pad.leftStickY() * 1, pad.leftStickX() * 1, pad.rightStickX() * 1);
 
-        shooter.setRPM(pad.bToggle() ? RPMtest : 0);
+        shooter.setRPM(pad.bToggle() ? shooter.getRPMRed(follower) : 0);
 
         telemetry.addData("b is pressed", pad.bToggle());
 

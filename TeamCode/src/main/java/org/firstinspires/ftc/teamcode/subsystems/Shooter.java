@@ -48,6 +48,7 @@ public class Shooter {
                 .setVelocityPIDF(pidfCoefficients)
                 .setVelocityFF(ffController)
                 .stopAndResetEncoder();
+        interplut();
     }
     public double atirarBlue(Follower follower) {
         double alvoX;
@@ -91,6 +92,17 @@ public class Shooter {
         shooterTable.add(0, 0);
         shooterTable.add(0, 0);
         shooterTable.createLUT();
+    }
+    private double distanciaParaRPM(double distancia) {
+        return shooterTable.get(distancia);
+    }
+
+    public double getRPMRed(Follower follower) {
+        return distanciaParaRPM(atirarRed(follower));
+    }
+
+    public double getRPMBlue(Follower follower) {
+        return distanciaParaRPM(atirarBlue(follower));
     }
     public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }
     //public double getRPM() { return shooterGroup.getRPM(); }
