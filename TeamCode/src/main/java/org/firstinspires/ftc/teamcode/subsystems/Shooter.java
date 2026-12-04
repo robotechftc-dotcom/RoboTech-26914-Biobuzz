@@ -48,7 +48,6 @@ public class Shooter {
                 .setVelocityPIDF(pidfCoefficients)
                 .setVelocityFF(ffController)
                 .stopAndResetEncoder();
-        interplut();
     }
     public double atirarBlue(Follower follower) {
         double alvoX;
