@@ -30,7 +30,7 @@ public class Tuning extends OpMode {
     private Shooter shooter;
     private EasyGamepad pad;
 
-    private Intake intake;
+    //private Intake intake;
 
     private boolean backA = true, first = true;
 
@@ -42,7 +42,7 @@ public class Tuning extends OpMode {
         );
         shooter = new Shooter(hardwareMap);
         pad = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, false);
-        intake = new Intake(hardwareMap);
+        //intake = new Intake(hardwareMap);
 
     }
 
@@ -56,19 +56,19 @@ public class Tuning extends OpMode {
         double currentRPM = shooter.getRPM();
 
         if (pad.x()) {
-            if (backA) intake.setAllPower(1);
-            else { intake.setBackPower(0); intake.setInPower(1); }
+            //if (backA) intake.setAllPower(1);
+            //else { intake.setBackPower(0); intake.setInPower(1); }
         } else {
-            intake.setInPower(pad.leftTrigger());
-            intake.setBackPower(pad.rightTrigger());
+            //intake.setInPower(pad.leftTrigger());
+            //intake.setBackPower(pad.rightTrigger());
         }
 
         //intake.setTravaOpen(!pad.a());
-        if (pad.a()) { intake.setAllPower(1); backA = true; }
+        //if (pad.a()) { intake.setAllPower(1); backA = true; }
 
-        intake.setDumperOpen(pad.yToggle());
+        //intake.setDumperOpen(pad.yToggle());
 
-        if (!first && intake.getAmp() > 5) backA = false;
+        //if (!first && intake.getAmp() > 5) backA = false;
         first = false;
 
 

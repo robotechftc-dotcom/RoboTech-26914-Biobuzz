@@ -10,25 +10,29 @@ import dev.easyfamily.EasyStack.hardware.Servo.EasyServoGroup;
 
 public class Turret {
 
-    //public EasyServo lft;
+    public EasyServo lft;
     public EasyServo rght;
-    //EasyServoGroup tureti;
+    EasyServoGroup tureti;
 
     Double lasti = 0.0;
 
-    public final double ppd = (0.755 - 0.5) / (90 - 0);
+    public final double ppd = (0.8 - 0.5) / (90 - 0);
 
     public Turret(HardwareMap hardwareMap) {
-        //lft = new EasyServo(hardwareMap, "lft", 360.0).reverse();
+        lft = new EasyServo(hardwareMap, "rght", 360.0);
         rght = new EasyServo(hardwareMap, "lft", 360.0);
         //tureti = new EasyServoGroup(lft, rght);
     }
     public void INIT() {
-        //lft.setPosition(0.5);
+        lft.setPosition(0.5);
         rght.setPosition(0.5);}
     //public double getPos() {return lft.getPosition();}
+    public void nov() {
+        //lft.setPosition(0.5);
+        rght.setPosition(0.8);}
+
     public void setPos(double a) {
-        //lft.setPosition(a);
+        lft.setPosition(a);
         rght.setPosition(a);}
    // public double getAngle() {return tureti.getAngle();}
     //public void setAngle(double a) {tureti.setPosition(a);}
@@ -54,11 +58,11 @@ public class Turret {
         robotH = (double) Math.round(robotH * 100) / 100;
 
         if (robotY > 70.75) {
-            alvoX = 50.7;
-            alvoY = 77.1;
+            alvoX = 51.2;
+            alvoY = 76.0;
         } else {
-           alvoX = 50.7;
-           alvoY = 48;
+           alvoX = 51.5;
+           alvoY = 45;
         }
         double X = alvoX - robotX;
         double Y = alvoY - robotY;
@@ -80,12 +84,12 @@ public class Turret {
         robotH = (double) Math.round(robotH * 10) / 10;
 
         if (robotY > 70.75) {
-            alvoX = 77;
-            alvoY = 77.1;
+            alvoX = 80;
+            alvoY = 76;
             // n calibrei ainda, numeros de exemplo
         } else {
-            alvoX = 77;
-            alvoY = 77.1;
+            alvoX = 80;
+            alvoY = 46;
             // n calibrei ainda, numeros de exemplo
         }
         double X = alvoX - robotX;
