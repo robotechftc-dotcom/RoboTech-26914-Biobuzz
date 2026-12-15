@@ -27,8 +27,6 @@ public class TeleOPCD extends OpMode {
         intake = new Intake(hardwareMap);
         pad = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, true).setToggle(EasyGamepad.Button.Y, true); // shooter começa ligado e o dumper começa para cima
 
-
-
     }
 
     @Override

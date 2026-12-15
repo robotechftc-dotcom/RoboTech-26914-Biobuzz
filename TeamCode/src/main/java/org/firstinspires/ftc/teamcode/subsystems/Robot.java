@@ -1,0 +1,66 @@
+package org.firstinspires.ftc.teamcode.subsystems;
+
+
+import org.firstinspires.ftc.teamcode.utils.Point;
+
+public class Robot {
+
+    public enum Alliance {
+        RED,
+        BLUE
+    }
+
+    public double distance;
+
+   public static final Point RED_1 = new Point(47, 47);
+   public static final Point RED_2 = new Point(47, 47);
+   public static final Point BLUE_1 = new Point(47, 47);
+   public static final Point BLUE_2 = new Point(47, 47);
+
+    private static Alliance alliance = Alliance.RED;
+    private static Point targetCell = RED_1;
+
+   public static void setAlliance(Alliance newAlliance) {
+       alliance = newAlliance;
+
+       if (alliance == Alliance.RED) {
+           targetCell = RED_1;
+       } else {
+           targetCell = BLUE_1;
+       }
+   }
+
+   public static Point getClosestCell(double robotX, double robotY) {
+       if (alliance == Alliance.RED) {
+            double distanceToFirstCell = Math.hypot(robotX - RED_1.x(), robotY - RED_1.y());
+            double distanceToSecondCell = Math.hypot(robotX - RED_2.x(), robotY - RED_2.y());
+
+            if (distanceToFirstCell <= distanceToSecondCell) {
+                targetCell = RED_1;
+            } else {
+                targetCell = RED_2;
+            }
+       } else {
+           double distanceToFirstCell = Math.hypot(robotX - BLUE_1.x(), robotY - BLUE_1.y());
+           double distanceToSecondCell = Math.hypot(robotX - BLUE_2.x(), robotY - BLUE_2.y());
+
+           if (distanceToFirstCell <= distanceToSecondCell) {
+               targetCell = BLUE_1;
+           } else {
+               targetCell = BLUE_2;
+           }
+       }
+       return targetCell;
+   }
+
+   public static double distanceToCell(double robotX, double robotY) {
+
+       Point cell = getClosestCell(robotX, robotY);
+       return Math.hypot(robotX - cell.x(), robotY - cell.y());
+   }
+
+   public static Alliance getTargetAlliance() {
+       return alliance;
+   }
+
+}
