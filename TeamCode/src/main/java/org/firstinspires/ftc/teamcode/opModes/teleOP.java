@@ -65,8 +65,6 @@ public class teleOP extends EasyOpMode {
 
         follower.manual(pad.leftStickY() * 1, pad.leftStickX() * 1, pad.rightStickX() * 1);
 
-        shooter.setRPM(pad.bToggle() ? shooter.getRPMRed(follower) : 0);
-
         telemetry.addData("b is pressed", pad.bToggle());
 
         if (pad.x()) {
@@ -83,6 +81,8 @@ public class teleOP extends EasyOpMode {
         intake.setDumperOpen(pad.yToggle());
 
         if (intake.getAmp() > 5) backA = false;
+
+        shooter.Shoot(CellDistance);
 
         turret.mirar(poseAtual, CellPos);
 
