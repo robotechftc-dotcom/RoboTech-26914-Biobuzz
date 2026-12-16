@@ -40,11 +40,6 @@ public class testqualquerUseparatestaralgo extends OpMode {
         telemetry.addData("PoseY", follower.pose().y());
         telemetry.addData("PoseH", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("mira", pad.bToggle());
-        if(pad.bToggle()) {
-            turret.mirarRed(follower);
-        } else {
-            turret.mirarBlue(follower);
-        }
 
         EasyDash.pose(follower.pose().x()-72,follower.pose().y()-72,follower.pose().heading());
         pad.update();

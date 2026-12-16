@@ -10,8 +10,12 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Limelight;
+import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.utils.Point;
+
+import dev.easyfamily.EasyStack.dashboard.EasyDash;
 import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
 import dev.easyfamily.EasyStack.opmode.EasyOpMode;
 
@@ -24,10 +28,9 @@ public class teleOP extends EasyOpMode {
     private Shooter shooter;
     private Turret turret;
     private EasyGamepad pad;
-
     private Limelight lime;
-    private boolean backA = true, first = true;
-    private final Pose startPose = p.of(24, 24, 0);
+    private boolean backA = true;
+    private final Pose startPose = p.of(7.7, 6.3, 0);
 
     @Override
     public void initialize() {
@@ -39,13 +42,26 @@ public class teleOP extends EasyOpMode {
         pad = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, true).setToggle(EasyGamepad.Button.Y, false); // shooter começa ligado e o dumper começa para cima
         turret = new Turret(hardwareMap);
         follower.setPose(startPose);
+        Robot.setAlliance(Robot.Alliance.RED);
         turret.INIT();
+
 
     }
 
     @Override
     public void onUpdate() {
-        pad.update(); // obrigatório no início de todo loop
+        follower.update();
+        pad.update();
+
+        Pose poseAtual = follower.pose();
+
+        Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
+
+        Double CellDistance = Robot.distanceToCell(poseAtual.x(), poseAtual.y());
+
+        EasyDash.pose(poseAtual.x(), poseAtual.y(), poseAtual.heading());
+
+        follower.pose();
 
         follower.manual(pad.leftStickY() * 1, pad.leftStickX() * 1, pad.rightStickX() * 1);
 
@@ -66,8 +82,9 @@ public class teleOP extends EasyOpMode {
 
         intake.setDumperOpen(pad.yToggle());
 
-        if (!first && intake.getAmp() > 5) backA = false;
-        first = false;
+        if (intake.getAmp() > 5) backA = false;
+
+        turret.mirar(poseAtual, CellPos);
 
         telemetry.addData("Pose", follower.pose());
         telemetry.addData("RPM shooter",shooter.getRPM());
@@ -76,6 +93,5 @@ public class teleOP extends EasyOpMode {
         telemetry.addData("RedHiveCima", lime.RedHive());
 
         telemetry.update();
-        follower.update();
     }
 }

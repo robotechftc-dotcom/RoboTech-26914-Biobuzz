@@ -1,12 +1,14 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import dev.easyfamily.EasyStack.hardware.Servo.EasyServo;
 import dev.easyfamily.EasyStack.hardware.Servo.EasyServoGroup;
+import org.firstinspires.ftc.teamcode.utils.Point;
 
 public class Turret {
 
@@ -46,58 +48,16 @@ public class Turret {
         return angle;
     }
 
-    public void mirarRed(Follower follower) {
-        double alvoX;
-        double alvoY;
-        double robotX = follower.pose().x();
-        double robotY = follower.pose().y();
-        double robotH = follower.pose().heading();
+    public void mirar(Pose robotNow, Point alvo) {
+        double robotX = robotNow.x();
+        double robotY = robotNow.y();
+        double robotH = robotNow.heading();
 
-        robotX = (double) Math.round(robotX * 100) / 100;
-        robotY = (double) Math.round(robotY * 100) / 100;
-        robotH = (double) Math.round(robotH * 100) / 100;
-
-        if (robotY > 70.75) {
-            alvoX = 51.2;
-            alvoY = 76.0;
-        } else {
-           alvoX = 51.5;
-           alvoY = 45;
-        }
-        double X = alvoX - robotX;
-        double Y = alvoY - robotY;
+        double X = alvo.x() - robotX;
+        double Y = alvo.y() - robotY;
 
         double Rad = Math.atan2(Y, X);
         double Ang = Math.toDegrees(Rad - robotH);
-
-        setFinal(Ang);
-    }
-    public void mirarBlue(Follower follower) {
-        double alvoX;
-        double alvoY;
-        double robotX = follower.pose().x();
-        double robotY = follower.pose().y();
-        double robotH = follower.pose().heading();
-
-        robotX = (double) Math.round(robotX * 10) / 10;
-        robotY = (double) Math.round(robotY * 10) / 10;
-        robotH = (double) Math.round(robotH * 10) / 10;
-
-        if (robotY > 70.75) {
-            alvoX = 80;
-            alvoY = 76;
-            // n calibrei ainda, numeros de exemplo
-        } else {
-            alvoX = 80;
-            alvoY = 46;
-            // n calibrei ainda, numeros de exemplo
-        }
-        double X = alvoX - robotX;
-        double Y = alvoY - robotY;
-
-        double Rad = Math.atan2(Y, X);
-        double Ang = Math.toDegrees(Rad - robotH);
-
 
         setFinal(Ang);
     }

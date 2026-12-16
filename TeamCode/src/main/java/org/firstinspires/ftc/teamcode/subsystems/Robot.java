@@ -12,10 +12,10 @@ public class Robot {
 
     public double distance;
 
-   public static final Point RED_1 = new Point(47, 47);
-   public static final Point RED_2 = new Point(47, 47);
-   public static final Point BLUE_1 = new Point(47, 47);
-   public static final Point BLUE_2 = new Point(47, 47);
+   public static final Point RED_1 = new Point(51.5, 45);
+   public static final Point RED_2 = new Point(51.5, 76.0);
+   public static final Point BLUE_1 = new Point(80, 46);
+   public static final Point BLUE_2 = new Point(80, 76);
 
     private static Alliance alliance = Alliance.RED;
     private static Point targetCell = RED_1;
