@@ -47,7 +47,7 @@ public class Shooter {
                 .setEncoderStrategy(EasyMotorGroup.EncoderStrategy.LEADER_ONLY)
                 .reverse()
                 .setEncoderReversed(false) //talvez o pid esteja invertido: target rpm 3500 e o rpm sendo negativo. Resultado: rpm indo ao infinito. EncoderReverse inverte a leitura de - para +.
-                .setLeaderMotor(0)
+                .setLeaderMotor(1)
                 .setVelocityPIDF(pidfCoefficients)
                 .setVelocityFF(ffController)
                 .stopAndResetEncoder();

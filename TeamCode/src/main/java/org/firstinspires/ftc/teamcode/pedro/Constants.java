@@ -38,8 +38,7 @@ public class Constants {
 
     public static double kV = 0.063;
     public static double offsetPod = 4.866;
-
-    public static MecanumConfig driveConfig = new MecanumConfig(c -> {
+    public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
         c.frontLeftName.set("m1");
         c.frontRightName.set("m2");
         c.backLeftName.set("m0");
@@ -54,8 +53,8 @@ public class Constants {
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        c.xPodOffset.set(-2.986528291476993);
-        c.yPodOffset.set(3.209515969584307);
+        c.xPodOffset.set(-5.2201422743909935);
+        c.yPodOffset.set(5.626140804741326);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
@@ -87,7 +86,7 @@ public class Constants {
     public static Follower create(HardwareMap h) {
         return new Follower(
                 new PinpointLocalizer(h, localizerConfig),
-                new Mecanum(h, driveConfig),
+                new Mecanum(h, drivetrainConfig),
                 new Foresight(foresightConfig)
         );
     }

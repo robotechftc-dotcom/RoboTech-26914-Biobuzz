@@ -37,7 +37,7 @@ public class Intake{
     //retirei TODAS funções que utilizavam o gamepad. Sim, eu usava na decode mas descobri que é uma má prática.
     //colocamos funções com nomes literais (setters e getters) e sem entradas.
     public void setAllPower(double vel) {
-        Intake.setPower(1);
+        Intake.setPower(vel);
     }
     public void setInPower(double vel) {motorIntake1.setPower(vel);}
     public void setBackPower(double vel) {motorIntake2.setPower(vel);}

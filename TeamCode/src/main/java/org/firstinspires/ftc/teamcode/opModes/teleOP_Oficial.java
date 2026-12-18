@@ -1,0 +1,96 @@
+package org.firstinspires.ftc.teamcode.opModes;
+
+import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.RPMtest;
+
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Robot;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.utils.Point;
+
+import dev.easyfamily.EasyStack.dashboard.EasyDash;
+import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
+import dev.easyfamily.EasyStack.license.EasyLicense;
+import dev.easyfamily.EasyStack.opmode.EasyOpMode;
+
+@TeleOp
+public class teleOP_Oficial extends EasyOpMode {
+
+    private Follower follower;
+    private Intake intake;
+    private Shooter shooter;
+    private Turret turret;
+    private EasyGamepad driver;
+
+    PoseFactory poseFactory = PoseFactory.degrees();
+
+    public void initialize() {
+        EasyLicense.setKey("ES1-eyJ2IjoxLCJ0ZWFtIjoyNjkxNCwiaWF0IjoxNzk1MTEwNTE0LCJleHAiOjE4MDI4ODY1MTR9.MEQCIDLtDFwgNfilqoklWH16cKSnjk1LpCdFoQ1tt9XfoxphAiBr6L-6C5Y64ReypxJM5QWEz5oQhEdC2AWl1IYqWgRUKA");
+        driver = new EasyGamepad(gamepad1);
+        intake = new Intake(hardwareMap);
+        shooter = new Shooter(hardwareMap);
+        turret = new Turret(hardwareMap);
+        follower = Constants.create(hardwareMap);
+
+        Robot.setAlliance(Robot.Alliance.RED);
+        follower.setPose(poseFactory.of(0,0,0));
+        follower.update();
+
+    }
+
+    @Override
+    public void onUpdate() {
+        follower.update();
+        driver.update();
+
+        Pose poseAtual = follower.pose();
+        Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
+
+        double targetRPM = driver.yToggle() ? RPMtest : 0;
+        double currentRPM = shooter.getRPM();
+
+        // Movimentação
+        follower.manual(-driver.leftStickY(), -driver.leftStickX(), -driver.rightStickX());
+
+        // Lógica do Intake
+        if (driver.b()) {
+            intake.setAllPower(-1);
+        } else if (driver.leftTrigger() > 0.1 || driver.rightTrigger() > 0.1) {
+            if (driver.rightTrigger() > 0.1) {
+                intake.setDumperOpen(true);
+            } else {
+                intake.setDumperOpen(false);
+            }
+            intake.setAllPower(1);
+        } else {
+            intake.setAllPower(0);
+            intake.setDumperOpen(false);
+        }
+
+        // Shooter
+        shooter.setRPM(targetRPM);
+
+        // Turret
+        turret.mirar(poseAtual, CellPos);
+
+        telemetry.addLine("---- Robotech FTC TeleOp ----");
+        telemetry.addData("X", poseAtual.x());
+        telemetry.addData("Y", poseAtual.y());
+        telemetry.addData("Heading", Math.toDegrees(poseAtual.heading()));
+        telemetry.addLine("--------------------------------");
+        telemetry.addData("Target RPM", targetRPM);
+        telemetry.addData("Current RPM", currentRPM);
+        telemetry.addData("Error RPM", targetRPM - currentRPM);
+        telemetry.addData("Power", shooter.getPower());
+        telemetry.update();
+        EasyDash.tunables(ShooterCostants.class);
+
+    }
+}
