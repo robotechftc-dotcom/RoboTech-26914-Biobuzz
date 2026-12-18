@@ -60,8 +60,8 @@ public class Shooter {
         shooterTable.add(0, 0);
         shooterTable.createLUT();
     }
-    public double Shoot(double distance) {
-        shooter.setRPM(shooterTable.get(distance));
+    public void Shoot(double distance) {
+        setRPM(shooterTable.get(distance));
     }
 
     public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }

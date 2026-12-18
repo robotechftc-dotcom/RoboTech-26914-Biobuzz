@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.utils.Point;
 
 import dev.easyfamily.EasyStack.dashboard.EasyDash;
 import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
+import dev.easyfamily.EasyStack.license.EasyLicense;
 import dev.easyfamily.EasyStack.opmode.EasyOpMode;
 
 @TeleOp(name = "TeleOp")
@@ -34,7 +35,7 @@ public class teleOP extends EasyOpMode {
 
     @Override
     public void initialize() {
-
+        EasyLicense.setKey("ES1-eyJ2IjoxLCJ0ZWFtIjoyNjkxNCwiaWF0IjoxNzk1MTEwNTE0LCJleHAiOjE4MDI4ODY1MTR9.MEQCIDLtDFwgNfilqoklWH16cKSnjk1LpCdFoQ1tt9XfoxphAiBr6L-6C5Y64ReypxJM5QWEz5oQhEdC2AWl1IYqWgRUKA");
         follower = Constants.create(hardwareMap);
         lime = new Limelight(hardwareMap);
         intake = new Intake(hardwareMap);
