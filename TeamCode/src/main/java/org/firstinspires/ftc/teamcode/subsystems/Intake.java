@@ -31,7 +31,7 @@ public class Intake{
         //        .addState("Aberto", 0.5) //adicionamos estados abertos e fechados
         //        .addState("Fechado", 0.5);
         Dumper = new EasyServo(hardwareMap, "Dumper")
-                .addState("Aberto", 1)
+                .addState("Aberto", 0.51)
                 .addState("Fechado", 0);
     }
     //retirei TODAS funções que utilizavam o gamepad. Sim, eu usava na decode mas descobri que é uma má prática.
@@ -42,8 +42,8 @@ public class Intake{
     public void setInPower(double vel) {motorIntake1.setPower(vel);}
     public void setBackPower(double vel) {motorIntake2.setPower(vel);}
 
-    public void setDumperZero() {
-        Dumper.setPosition(0);
+    public void setDumperZero(double position) {
+        Dumper.setPosition(position);
     }
 
     //public void setTravaOpen(boolean est){
