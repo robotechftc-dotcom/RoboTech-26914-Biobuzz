@@ -92,6 +92,9 @@ public class Tuning extends OpMode {
         }
         //turret.mirar(poseAtual, CellPos);
 
+        telemetry.addData("X", poseAtual.x());
+        telemetry.addData("Y", poseAtual.y());
+        telemetry.addData("Heading", Math.toDegrees(poseAtual.heading()));
         telemetry.addData("Distance", distance);
         telemetry.addLine("------------------");
         telemetry.addData("Target RPM", targetRPM);
