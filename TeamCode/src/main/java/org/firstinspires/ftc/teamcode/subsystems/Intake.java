@@ -21,8 +21,7 @@ public class Intake{
 
     Servo Dumper;
      **/
-    EasyServo Dumper; //Igualmente declaramos servos da nossa lib, porém sem agrupamento, já que são subsistemas totalmente diferentes e independentes.
-    EasyServo Blocker;
+    EasyServo feeder; //Igualmente declaramos servos da nossa lib, porém sem agrupamento, já que são subsistemas totalmente diferentes e independentes.
     public Intake(HardwareMap hardwareMap) {
         motorIntake1 = new EasyMotor(hardwareMap, "INT1").reverse(); //declaramos os motores individuais
         motorIntake2 = new EasyMotor(hardwareMap, "INT2");
@@ -30,7 +29,7 @@ public class Intake{
         //Blocker = new EasyServo(hardwareMap, "INTtrava")
         //        .addState("Aberto", 0.5) //adicionamos estados abertos e fechados
         //        .addState("Fechado", 0.5);
-        Dumper = new EasyServo(hardwareMap, "Dumper")
+        feeder = new EasyServo(hardwareMap, "INTtrava")
                 .addState("Aberto", 0.51)
                 .addState("Fechado", 0);
     }
@@ -42,16 +41,12 @@ public class Intake{
     public void setInPower(double vel) {motorIntake1.setPower(vel);}
     public void setBackPower(double vel) {motorIntake2.setPower(vel);}
 
-    public void setDumperZero(double position) {
-        Dumper.setPosition(position);
+    public void setFeederZero(double position) {
+        feeder.setPosition(position);
     }
 
-    //public void setTravaOpen(boolean est){
-    //    Blocker.setState(est ? "Aberto" : "Fechado");
-    //} //recomendo depois saberem usar desta forma: se est é verdadeiro, o estado é aberto, se não, fechado. menor e mais fácil de entender
-
-    public void setDumperOpen(boolean est) {
-        Dumper.setState(est ? "Aberto" : "Fechado");
+    public void setFeederOpen(boolean est) {
+        feeder.setState(est ? "Aberto" : "Fechado");
     }
     public double getAmp(){
         return Intake.getCurrentAmps();

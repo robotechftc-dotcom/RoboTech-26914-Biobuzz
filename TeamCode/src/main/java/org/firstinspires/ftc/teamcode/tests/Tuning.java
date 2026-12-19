@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opModes;
+package org.firstinspires.ftc.teamcode.tests;
 
 import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.kD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.kF;
@@ -7,32 +7,43 @@ import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostan
 import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.kS;
 import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.kV;
 import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.RPMtest;
+import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.posHood;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.utils.Point;
 
-import dev.easyfamily.EasyStack.control.EasyPIDFCoefficients;
 import dev.easyfamily.EasyStack.dashboard.EasyDash;
-import dev.easyfamily.EasyStack.feedforward.EasyFFCoefficients;
+import dev.easyfamily.EasyStack.dashboard.EasyTunable;
 import dev.easyfamily.EasyStack.feedforward.EasyFFController;
 import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
 
 @TeleOp
 public class Tuning extends OpMode {
 
-    private EasyFFController ffController;
+    private Follower follower;
+
     private Shooter shooter;
-    private EasyGamepad pad;
+    private EasyGamepad driver;
 
-    //private Intake intake;
+    private Turret turret;
 
-    private boolean backA = true, first = true;
+    private Intake intake;
+
+
+    PoseFactory poseFactory = PoseFactory.degrees();
 
     @Override
     public void init() {
@@ -40,38 +51,49 @@ public class Tuning extends OpMode {
                 telemetry,
                 FtcDashboard.getInstance().getTelemetry()
         );
+        follower = Constants.create(hardwareMap);
         shooter = new Shooter(hardwareMap);
-        pad = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, false);
-        //intake = new Intake(hardwareMap);
+        driver = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.B, false);
+        intake = new Intake(hardwareMap);
+        turret = new Turret(hardwareMap);
 
+        follower.setPose(poseFactory.of(0,0,0));
+        follower.update();
     }
 
     @Override
     public void loop() {
-        pad.update();
+        follower.update();
+        driver.update();
+
+        Pose poseAtual = follower.pose();
+        Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
+        double distance = Robot.distanceToCell(poseAtual.x(), poseAtual.y());
         shooter.shooterGroup.setVelocityPIDF(kP, kI, kD, kF).setVelocityFF(kS, kV);
-        double targetRPM = pad.bToggle() ? RPMtest : 0;
+        double targetRPM = driver.yToggle() ? RPMtest : 0;
         shooter.setRPM(targetRPM);
+        shooter.configurePos(posHood);
 
         double currentRPM = shooter.getRPM();
 
-        if (pad.x()) {
-            //if (backA) intake.setAllPower(1);
-            //else { intake.setBackPower(0); intake.setInPower(1); }
+        // Lógica do Intake
+        if (driver.b()) {
+            intake.setAllPower(-1);
+        } else if (driver.leftTrigger() > 0.1 || driver.rightTrigger() > 0.1) {
+            if (driver.rightTrigger() > 0.1) {
+                intake.setFeederOpen(true);
+            } else {
+                intake.setFeederOpen(false);
+            }
+            intake.setAllPower(1);
         } else {
-            //intake.setInPower(pad.leftTrigger());
-            //intake.setBackPower(pad.rightTrigger());
+            intake.setAllPower(0);
+            intake.setFeederOpen(false);
         }
+        turret.mirar(poseAtual, CellPos);
 
-        //intake.setTravaOpen(!pad.a());
-        //if (pad.a()) { intake.setAllPower(1); backA = true; }
-
-        //intake.setDumperOpen(pad.yToggle());
-
-        //if (!first && intake.getAmp() > 5) backA = false;
-        first = false;
-
-
+        telemetry.addData("Distance", distance);
+        telemetry.addLine("------------------");
         telemetry.addData("Target RPM", targetRPM);
         telemetry.addData("Current RPM", currentRPM);
         telemetry.addData("Error RPM", targetRPM - currentRPM);

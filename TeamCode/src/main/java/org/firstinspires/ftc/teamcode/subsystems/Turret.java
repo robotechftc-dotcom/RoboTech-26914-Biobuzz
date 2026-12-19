@@ -13,14 +13,12 @@ public class Turret {
     public EasyServo rght;
     EasyServoGroup tureti;
 
-    public final double ppdRight = 0.25 / 90.0;
-    public final double ppdLeft = 0.27 / 90.0;
-
     public Turret(HardwareMap hardwareMap) {
         lft = new EasyServo(hardwareMap, "rght", 360.0);
         rght = new EasyServo(hardwareMap, "lft", 360.0);
         tureti = new EasyServoGroup(lft, rght);
     }
+
     public void INIT() {
         tureti.setPosition(0.5);
     }
@@ -51,7 +49,7 @@ public class Turret {
             return 0.50 + (0.25 / 90.0) * angle;
         }
         //direita: 90 até 180
-        return  0.75 + (0.25 / 90.0) * angle;
+        return  0.75 + (0.25 / 90.0) * (angle - 90);
 
     }
 
@@ -59,11 +57,6 @@ public class Turret {
     public void setPos(double angle) {
         double position = angleToPosition(angle);
         tureti.setPosition(position);
-    }
-
-
-    public void setFinal(double angle) {
-        setPos(angle);
     }
 
     public void mirar(Pose robotNow, Point alvo) {
@@ -78,6 +71,6 @@ public class Turret {
 
         double Ang = Math.toDegrees(Rad - robotH);
 
-        setFinal(-Ang);
+        setPos(-Ang);
     }
 }

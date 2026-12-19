@@ -33,7 +33,7 @@ public class teleOP_Oficial extends EasyOpMode {
 
     public void initialize() {
         EasyLicense.setKey("ES1-eyJ2IjoxLCJ0ZWFtIjoyNjkxNCwiaWF0IjoxNzk1MTEwNTE0LCJleHAiOjE4MDI4ODY1MTR9.MEQCIDLtDFwgNfilqoklWH16cKSnjk1LpCdFoQ1tt9XfoxphAiBr6L-6C5Y64ReypxJM5QWEz5oQhEdC2AWl1IYqWgRUKA");
-        driver = new EasyGamepad(gamepad1);
+        driver = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.Y, true);
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
@@ -52,8 +52,9 @@ public class teleOP_Oficial extends EasyOpMode {
 
         Pose poseAtual = follower.pose();
         Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
+        double distance = Robot.distanceToCell(poseAtual.x(), poseAtual.y());
 
-        double targetRPM = driver.yToggle() ? RPMtest : 0;
+        double targetRPM = RPMtest;
         double currentRPM = shooter.getRPM();
 
         // Movimentação
@@ -64,14 +65,14 @@ public class teleOP_Oficial extends EasyOpMode {
             intake.setAllPower(-1);
         } else if (driver.leftTrigger() > 0.1 || driver.rightTrigger() > 0.1) {
             if (driver.rightTrigger() > 0.1) {
-                intake.setDumperOpen(true);
+                intake.setFeederOpen(true);
             } else {
-                intake.setDumperOpen(false);
+                intake.setFeederOpen(false);
             }
             intake.setAllPower(1);
         } else {
             intake.setAllPower(0);
-            intake.setDumperOpen(false);
+            intake.setFeederOpen(false);
         }
 
         // Shooter

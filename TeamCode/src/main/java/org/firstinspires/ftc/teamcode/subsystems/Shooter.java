@@ -21,18 +21,21 @@ import dev.easyfamily.EasyStack.feedforward.EasyFFController;
 import dev.easyfamily.EasyStack.hardware.Motors.EasyMotor;
 import dev.easyfamily.EasyStack.hardware.Motors.EasyMotorGroup;
 import dev.easyfamily.EasyStack.hardware.Motors.EasyMotorType;
+import dev.easyfamily.EasyStack.hardware.Servo.EasyServo;
 import dev.easyfamily.EasyStack.util.EasyInterpLUT;
 
 
 public class Shooter {
-    public EasyMotor shooter, shooter2;
+    public EasyMotor shooter_UP, shooter2_DOWN;
     public EasyMotorGroup shooterGroup;
+    public EasyServo hood_servo;
 
     public EasyPIDFController controller;
     public EasyPIDFCoefficients pidfCoefficients;
     public EasyFFCoefficients ffCoefficients;
     public EasyFFController ffController;
     private EasyInterpLUT shooterTable;
+    private EasyInterpLUT Hood_Table;
 
     public Shooter(HardwareMap hardwareMap) {
         ffCoefficients = new EasyFFCoefficients(kS, kV);
@@ -40,10 +43,13 @@ public class Shooter {
         ffController = new EasyFFController(ffCoefficients);
         controller = new EasyPIDFController(pidfCoefficients);
 
-        shooter = new EasyMotor(hardwareMap, "Shooter", EasyMotorType.GOBILDA_6000).reverse();
-        shooter2 = new EasyMotor(hardwareMap, "Shooter2", EasyMotorType.GOBILDA_6000).reverse();
+        shooter_UP = new EasyMotor(hardwareMap, "Shooter", EasyMotorType.GOBILDA_6000).reverse();
+        shooter2_DOWN = new EasyMotor(hardwareMap, "Shooter2", EasyMotorType.GOBILDA_6000).reverse();
+        hood_servo = new EasyServo(hardwareMap, "ang");
+        Hood_Table = new EasyInterpLUT();
+        shooterTable = new EasyInterpLUT();
 
-        shooterGroup = new EasyMotorGroup(shooter, shooter2)
+        shooterGroup = new EasyMotorGroup(shooter_UP, shooter2_DOWN)
                 .setEncoderStrategy(EasyMotorGroup.EncoderStrategy.LEADER_ONLY)
                 .reverse()
                 .setEncoderReversed(false) //talvez o pid esteja invertido: target rpm 3500 e o rpm sendo negativo. Resultado: rpm indo ao infinito. EncoderReverse inverte a leitura de - para +.
@@ -53,15 +59,25 @@ public class Shooter {
                 .stopAndResetEncoder();
     }
 
-    private void interplut(){
-        shooterTable = new EasyInterpLUT();
-        shooterTable.add(0, 0);
-        shooterTable.add(0, 0);
-        shooterTable.add(0, 0);
+    private void RPM_Lut(){
+        shooterTable.add(0.0, 0);
+        shooterTable.add(0.0, 0);
+        shooterTable.add(0.0, 0);
         shooterTable.createLUT();
     }
-    public void Shoot(double distance) {
+    private void Hood_Lut(){
+        Hood_Table.add(0.0, 0);
+        Hood_Table.add(0.0, 0);
+        Hood_Table.add(0.0, 0);
+        Hood_Table.createLUT();
+    }
+    public void shoot(double distance) {
         setRPM(shooterTable.get(distance));
+        configurePos(Hood_Table.get(distance));
+    }
+
+    public void configurePos(double position) {
+        hood_servo.setPosition(position);
     }
 
     public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }
