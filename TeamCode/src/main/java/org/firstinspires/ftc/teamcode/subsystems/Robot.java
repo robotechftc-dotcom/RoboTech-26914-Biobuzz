@@ -13,7 +13,7 @@ public class Robot {
     public double distance;
 
    public static final Point RED_1 = new Point(55, 49);
-   public static final Point RED_2 = new Point(50, 74.0);
+   public static final Point RED_2 = new Point(55, 74.0);
    public static final Point BLUE_1 = new Point(80, 46);
    public static final Point BLUE_2 = new Point(80, 76);
 
@@ -54,7 +54,6 @@ public class Robot {
    }
 
    public static double distanceToCell(double robotX, double robotY) {
-
        Point cell = getClosestCell(robotX, robotY);
        return Math.hypot(robotX - cell.x(), robotY - cell.y());
    }

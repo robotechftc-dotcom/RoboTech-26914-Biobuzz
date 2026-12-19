@@ -39,6 +39,8 @@ public class teleOP_Oficial extends EasyOpMode {
         turret = new Turret(hardwareMap);
         follower = Constants.create(hardwareMap);
 
+        shooter.createLUT();
+
         Robot.setAlliance(Robot.Alliance.RED);
         follower.setPose(poseFactory.of(0,0,0));
         follower.update();
@@ -54,7 +56,7 @@ public class teleOP_Oficial extends EasyOpMode {
         Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
         double distance = Robot.distanceToCell(poseAtual.x(), poseAtual.y());
 
-        double targetRPM = RPMtest;
+        double targetRPM = shooter.getTargetRPM();
         double currentRPM = shooter.getRPM();
 
         // Movimentação
@@ -62,29 +64,34 @@ public class teleOP_Oficial extends EasyOpMode {
 
         // Lógica do Intake
         if (driver.b()) {
-            intake.setAllPower(-1);
+            intake.setAllPower(-1, -1);
         } else if (driver.leftTrigger() > 0.1 || driver.rightTrigger() > 0.1) {
             if (driver.rightTrigger() > 0.1) {
                 intake.setFeederOpen(true);
             } else {
                 intake.setFeederOpen(false);
             }
-            intake.setAllPower(1);
+            intake.setAllPower(1, 0.65);
         } else {
-            intake.setAllPower(0);
+            intake.setAllPower(0, 0);
             intake.setFeederOpen(false);
         }
 
         // Shooter
-        shooter.setRPM(targetRPM);
+        shooter.shoot(distance);
 
         // Turret
         turret.mirar(poseAtual, CellPos);
+
+        if (driver.dpadDown()) {
+            follower.setPose(poseFactory.of(0, 30, 0));
+        }
 
         telemetry.addLine("---- Robotech FTC TeleOp ----");
         telemetry.addData("X", poseAtual.x());
         telemetry.addData("Y", poseAtual.y());
         telemetry.addData("Heading", Math.toDegrees(poseAtual.heading()));
+        telemetry.addData("Distance", distance);
         telemetry.addLine("--------------------------------");
         telemetry.addData("Target RPM", targetRPM);
         telemetry.addData("Current RPM", currentRPM);

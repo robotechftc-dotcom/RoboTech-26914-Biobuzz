@@ -78,19 +78,19 @@ public class Tuning extends OpMode {
 
         // Lógica do Intake
         if (driver.b()) {
-            intake.setAllPower(-1);
+            intake.setAllPower(-1, -1);
         } else if (driver.leftTrigger() > 0.1 || driver.rightTrigger() > 0.1) {
             if (driver.rightTrigger() > 0.1) {
                 intake.setFeederOpen(true);
             } else {
                 intake.setFeederOpen(false);
             }
-            intake.setAllPower(1);
+            intake.setAllPower(1, 0.7);
         } else {
-            intake.setAllPower(0);
+            intake.setAllPower(0, 0);
             intake.setFeederOpen(false);
         }
-        turret.mirar(poseAtual, CellPos);
+        //turret.mirar(poseAtual, CellPos);
 
         telemetry.addData("Distance", distance);
         telemetry.addLine("------------------");

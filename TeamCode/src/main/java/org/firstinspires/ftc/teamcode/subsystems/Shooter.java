@@ -59,17 +59,36 @@ public class Shooter {
                 .stopAndResetEncoder();
     }
 
-    private void RPM_Lut(){
-        shooterTable.add(0.0, 0);
-        shooterTable.add(0.0, 0);
-        shooterTable.add(0.0, 0);
-        shooterTable.createLUT();
+    public void createLUT() {
+        Hood_Lut(); RPM_Lut();
     }
+
     private void Hood_Lut(){
-        Hood_Table.add(0.0, 0);
-        Hood_Table.add(0.0, 0);
-        Hood_Table.add(0.0, 0);
+        Hood_Table.add(90.0, 0);
+        Hood_Table.add(80.0, 0);
+        Hood_Table.add(70.0, 0);
+        Hood_Table.add(60.0, 0);
+        Hood_Table.add(55.0, 0);
+        Hood_Table.add(50.0, 0.15);
+        Hood_Table.add(45.0, 0.3);
+        Hood_Table.add(40.0, 0.45);
+        Hood_Table.add(35.0, 0.5);
+        Hood_Table.add(30.0, 0.65);
         Hood_Table.createLUT();
+
+    }
+    private void RPM_Lut(){
+        shooterTable.add(90.0, 3950);
+        shooterTable.add(80.0, 3850);
+        shooterTable.add(70.0, 3700);
+        shooterTable.add(60.0, 3375);
+        shooterTable.add(55.0, 3350);
+        shooterTable.add(50.0, 3350);
+        shooterTable.add(45.0, 3300);
+        shooterTable.add(40.0, 3230);
+        shooterTable.add(35.0, 3220);
+        shooterTable.add(30.0, 322);
+        shooterTable.createLUT();
     }
     public void shoot(double distance) {
         setRPM(shooterTable.get(distance));
@@ -85,6 +104,10 @@ public class Shooter {
     public double getRPM() { return shooterGroup.getRPM(); }
     //public double getPower() { return shooterGroup.getPower(); }
     public double getPower() { return shooterGroup.getPower(); }
+
+    public double getTargetRPM() {
+        return shooterGroup.getTargetRPM();
+    }
 }
 
 
