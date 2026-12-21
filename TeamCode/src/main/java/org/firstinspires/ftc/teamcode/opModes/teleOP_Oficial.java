@@ -53,6 +53,7 @@ public class teleOP_Oficial extends EasyOpMode {
         driver.update();
 
         Pose poseAtual = follower.pose();
+        String TargetCell = Robot.getClosestCell(poseAtual.x(), poseAtual.y()).toString();
         Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
         double distance = Robot.distanceToCell(poseAtual.x(), poseAtual.y());
         intake.setRampUp(driver.yToggle());
@@ -93,6 +94,7 @@ public class teleOP_Oficial extends EasyOpMode {
         telemetry.addData("Y", poseAtual.y());
         telemetry.addData("Heading", Math.toDegrees(poseAtual.heading()));
         telemetry.addData("Distance", distance);
+        telemetry.addData("Hive", TargetCell);
         telemetry.addLine("--------------------------------");
         telemetry.addData("Target RPM", targetRPM);
         telemetry.addData("Current RPM", currentRPM);
