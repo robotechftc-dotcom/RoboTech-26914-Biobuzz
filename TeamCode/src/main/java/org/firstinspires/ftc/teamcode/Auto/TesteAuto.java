@@ -51,7 +51,16 @@ public class TesteAuto extends EasyOpMode {
 
     private final Pose flowerDownOne = poseFactory.of(20, 35, 180);
 
-
+    CommandBuilder RampDown(){
+        return parallel(
+                instant(() -> {intake.setRampOpen(false);})
+        );
+    }
+    CommandBuilder RampUp(){
+        return parallel(
+                instant(() -> {intake.setRampOpen(true);})
+        );
+    }
     CommandBuilder IntakeOn(){
         return parallel(
                 instant(() -> {intake.setAllPower(1, 0.65);})
@@ -115,8 +124,13 @@ public class TesteAuto extends EasyOpMode {
                 waitMs(800),
                 Shoot(),
                 waitMs(700),
+                UnShoot(),
                 follow(follower, path4()),
+                IntakeOn(),
+                RampDown(),
                 follow(follower, path5()),
+                waitMs(2000),
+                RampUp(),
                 IntakeOff(),
                 follow(follower, path6())
         );

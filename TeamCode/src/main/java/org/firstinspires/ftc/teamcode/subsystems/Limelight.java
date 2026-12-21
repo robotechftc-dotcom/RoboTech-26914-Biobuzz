@@ -27,22 +27,23 @@ public class Limelight {
         limelight_servo.setPosition(position);
     }
 
-    public boolean RedHive() {
-        for(int i = 30; i<38;) {
-            i++;
-            if(lime.hasTag(i)) {
-                return true;
+    public boolean HasTag(String Alliance) {
+        if(Alliance == "Red") {
+            for (int i = 30; i < 38; ) {
+                i++;
+                if (lime.hasTag(i)) {
+                    return true;
+                }
             }
-        }
-        return false;
-    }
-    public boolean BlueHive() {
-        for(int i = 38; i<46;) {
-            i++;
-            if(lime.hasTag(i)) {
-                return true;
+            return false;
+        } else if(Alliance == "Blue") {
+            for(int i = 38; i<46;) {
+                i++;
+                if(lime.hasTag(i)) {
+                    return true;
+                }
             }
+            return false;
         }
-        return false;
     }
 }

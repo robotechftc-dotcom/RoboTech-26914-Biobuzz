@@ -17,18 +17,15 @@ public class Intake{
 
     EasyMotor motorIntake1, motorIntake2;
     EasyMotorGroup Intake; //Declaramos o agrupamento desses motores.
-    /**Servo Trava;
-
-    Servo Dumper;
-     **/
     EasyServo feeder; //Igualmente declaramos servos da nossa lib, porém sem agrupamento, já que são subsistemas totalmente diferentes e independentes.
+    EasyServo Ramp;
     public Intake(HardwareMap hardwareMap) {
         motorIntake1 = new EasyMotor(hardwareMap, "INT1").reverse(); //declaramos os motores individuais
         motorIntake2 = new EasyMotor(hardwareMap, "INT2");
         Intake = new EasyMotorGroup(motorIntake1, motorIntake2); //vi que estavam -1, então declaramos todos como reverso.
-        //Blocker = new EasyServo(hardwareMap, "INTtrava")
-        //        .addState("Aberto", 0.5) //adicionamos estados abertos e fechados
-        //        .addState("Fechado", 0.5);
+        Ramp = new EasyServo(hardwareMap, "INTtrava")
+                .addState("Cima", 0.5) //adicionamos estados abertos e fechados
+                .addState("Baixo", 0);
         feeder = new EasyServo(hardwareMap, "INTtrava")
                 .addState("Aberto", 0.51)
                 .addState("Fechado", 0);
@@ -48,6 +45,13 @@ public class Intake{
 
     public void setFeederOpen(boolean est) {
         feeder.setState(est ? "Aberto" : "Fechado");
+    }
+    public void setRampZero(double position) {
+        Ramp.setPosition(position);
+    }
+
+    public void setRampOpen(boolean est) {
+        Ramp.setState(est ? "Cima" : "Baixo");
     }
     public double getAmp(){
         return Intake.getCurrentAmps();
