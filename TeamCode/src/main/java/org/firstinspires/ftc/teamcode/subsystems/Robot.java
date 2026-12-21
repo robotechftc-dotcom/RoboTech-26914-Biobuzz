@@ -12,7 +12,7 @@ public class Robot {
 
     public double distance;
 
-   public static final Point RED_1 = new Point(53, 49);
+   public static final Point RED_1 = new Point(55, 49);
    public static final Point RED_2 = new Point(55, 72.5);
    public static final Point BLUE_1 = new Point(80, 46);
    public static final Point BLUE_2 = new Point(80, 76);

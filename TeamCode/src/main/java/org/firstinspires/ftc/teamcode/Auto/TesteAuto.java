@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Auto;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.conditional;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
@@ -20,6 +21,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
@@ -40,17 +42,33 @@ public class TesteAuto extends EasyOpMode {
     private Shooter shooter;
     private Turret turret;
 
-    private final Pose start = poseFactory.of(40, -5, 180);
-    private final Pose garden = poseFactory.of(8, -5 , 180);
+    private Limelight lime;
 
-    private final Pose gardenOut = poseFactory.of(22, 3 , 270);
-    private final Pose flowerControl = poseFactory.of(22, 80, 270);
-    private final Pose flowerUpOne = poseFactory.of(41, 115, 270);
+    private final Pose start = poseFactory.of(40, -4, 180);
+    private final Pose garden = poseFactory.of(8, -4 , 180);
+
+    private final Pose gardenOut = poseFactory.of(21, 7 , 270);
+    private final Pose flowerControl = poseFactory.of(22, 90, 270);
+    private final Pose flowerUpOne = poseFactory.of(41, 119, 270);
     private final Pose flowerUpTwo = poseFactory.of(41, 110, 90);
     private final Pose flowerUpCollect = poseFactory.of(41, 114, 90);
-
-    private final Pose flowerDownOne = poseFactory.of(20, 35, 180);
-
+    private final Pose flowerDownOne = poseFactory.of(19, 36, 180);
+    private final Pose flowerDownCollect = poseFactory.of(15, 37, 180);
+    private final Pose verify = poseFactory.of(50, 6, 90);
+    private final Pose maybe = poseFactory.of(55, 103, 100);
+    private final Pose maybecontrol = poseFactory.of(55, 38, 90);
+    private final Pose parkControl = poseFactory.of(17, 31, 90);
+    private final Pose park = poseFactory.of(7, 81, 90);
+    CommandBuilder LimeUp(){
+        return parallel(
+                instant(() -> {lime.setLimelightPosition(0.74);})
+        );
+    }
+    CommandBuilder LimeDown(){
+        return parallel(
+                instant(() -> {lime.setLimelightPosition(0);})
+        );
+    }
     CommandBuilder RampDown(){
         return parallel(
                 instant(() -> {intake.setRampUp(false);})
@@ -109,6 +127,26 @@ public class TesteAuto extends EasyOpMode {
         return Paths.line(flowerUpTwo, flowerDownOne).linear(flowerUpTwo, flowerDownOne)
                 .with(Constants.foresightConfig.maxPathSpeed.at(1.0));
     }
+    public Path path7() {
+        return Paths.line(flowerDownOne, flowerDownCollect).linear(flowerDownOne, flowerDownCollect)
+                .with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+    }
+    public Path path8() {
+        return Paths.line(flowerDownCollect, verify).linear(flowerDownCollect, verify)
+                .with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+    }
+    public Path maypath9() {
+        return Paths.curve(verify, maybecontrol, maybe).linear(verify, maybe)
+                .with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+    }
+    public Path maypath10() {
+        return Paths.line(maybe, park).linear(maybe, park)
+                .with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+    }
+    public Path path9() {
+        return Paths.curve(verify, parkControl, park).linear(verify, park)
+                .with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+    }
 
     public Command autoRoutine() {
         return sequential(
@@ -125,14 +163,42 @@ public class TesteAuto extends EasyOpMode {
                 Shoot(),
                 waitMs(700),
                 UnShoot(),
-                follow(follower, path4()),
                 IntakeOn(),
                 RampDown(),
+                waitMs(1000),
+                follow(follower, path4()),
                 follow(follower, path5()),
                 waitMs(2000),
                 RampUp(),
                 IntakeOff(),
-                follow(follower, path6())
+                follow(follower, path6()),
+                waitMs(100),
+                IntakeOn(),
+                RampDown(),
+                waitMs(500),
+                follow(follower, path7()),
+                waitMs(500),
+                LimeUp(),
+                follow(follower, path8()),
+                waitMs(1000),
+                conditional(
+                        () -> lime.HasTag(),
+                        sequential( // Caso TRUE (2º argumento)
+                                Shoot(),
+                                waitMs(700),
+                                UnShoot(),
+                                follow(follower, path9())
+                        ),
+                        sequential( // Caso FALSE (3º argumento - agrupado!)
+                                follow(follower, maypath9()),
+                                waitMs(500),
+                                Shoot(),
+                                waitMs(700),
+                                UnShoot(),
+                                follow(follower, maypath10())
+                        )
+                )
+
         );
     }
     @Override
@@ -148,6 +214,7 @@ public class TesteAuto extends EasyOpMode {
         turret = new Turret(hardwareMap);
         follower = Constants.create(hardwareMap);
         shooter.createLUT();
+        lime = new Limelight(hardwareMap);
     }
 
     @Override
@@ -164,11 +231,11 @@ public class TesteAuto extends EasyOpMode {
 
         double targetRPM = shooter.getTargetRPM();
         double currentRPM = shooter.getRPM();
-
-        shooter.shoot(distance);
+        //shooter.shoot(distance);
         turret.mirar(poseAtual, CellPos);
+        lime.update();
 
-        telemetry.addLine("---- Robotech FTC TeleOp ----");
+        telemetry.addLine("---- Robotech FTC Autonomous ----");
         telemetry.addData("X", poseAtual.x());
         telemetry.addData("Y", poseAtual.y());
         telemetry.addData("Heading", Math.toDegrees(poseAtual.heading()));

@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 import dev.easyfamily.EasyStack.dashboard.EasyDash;
@@ -15,6 +16,7 @@ import dev.easyfamily.EasyStack.gamepad.EasyGamepad;
 
 @TeleOp
 public class testqualquerUseparatestaralgo extends OpMode {
+    private Limelight lime;
     private EasyGamepad pad;
     private Turret turret;
     private Follower follower;
@@ -27,6 +29,7 @@ public class testqualquerUseparatestaralgo extends OpMode {
                 .setToggle(EasyGamepad.Button.B, true);
         follower = Constants.create(hardwareMap);
         turret = new Turret(hardwareMap);
+        lime = new Limelight(hardwareMap);
         follower.setPose(startPose);
         follower.update();
         turret.INIT();
@@ -38,11 +41,14 @@ public class testqualquerUseparatestaralgo extends OpMode {
         telemetry.addData("PoseY", follower.pose().y());
         telemetry.addData("PoseH", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("mira", pad.bToggle());
+        telemetry.addData("tag", lime.HasTag());
+
 
         EasyDash.pose(follower.pose().x()-72,follower.pose().y()-72,follower.pose().heading());
         pad.update();
         telemetry.update();
         follower.update();
+        lime.update();
         EasyDash.tick();
     }
 }
