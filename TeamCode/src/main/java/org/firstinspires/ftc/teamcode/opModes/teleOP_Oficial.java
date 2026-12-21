@@ -55,7 +55,7 @@ public class teleOP_Oficial extends EasyOpMode {
         Pose poseAtual = follower.pose();
         Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
         double distance = Robot.distanceToCell(poseAtual.x(), poseAtual.y());
-        intake.setRampOpen(driver.yToggle());
+        intake.setRampUp(driver.yToggle());
 
         double targetRPM = shooter.getTargetRPM();
         double currentRPM = shooter.getRPM();
@@ -72,7 +72,7 @@ public class teleOP_Oficial extends EasyOpMode {
             } else {
                 intake.setFeederOpen(false);
             }
-            intake.setAllPower(1, 0.65);
+            intake.setAllPower(1, 1);
         } else {
             intake.setAllPower(0, 0);
             intake.setFeederOpen(false);

@@ -87,7 +87,7 @@ public class Shooter {
         shooterTable.add(45.0, 3300);
         shooterTable.add(40.0, 3230);
         shooterTable.add(35.0, 3220);
-        shooterTable.add(30.0, 322);
+        shooterTable.add(30.0, 3220);
         shooterTable.createLUT();
     }
     public void shoot(double distance) {

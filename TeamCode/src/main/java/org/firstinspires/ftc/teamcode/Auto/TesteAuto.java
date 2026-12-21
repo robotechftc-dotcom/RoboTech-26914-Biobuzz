@@ -53,12 +53,12 @@ public class TesteAuto extends EasyOpMode {
 
     CommandBuilder RampDown(){
         return parallel(
-                instant(() -> {intake.setRampOpen(false);})
+                instant(() -> {intake.setRampUp(false);})
         );
     }
     CommandBuilder RampUp(){
         return parallel(
-                instant(() -> {intake.setRampOpen(true);})
+                instant(() -> {intake.setRampUp(true);})
         );
     }
     CommandBuilder IntakeOn(){
