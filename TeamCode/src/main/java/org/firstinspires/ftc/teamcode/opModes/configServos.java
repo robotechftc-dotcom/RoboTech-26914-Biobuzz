@@ -24,10 +24,10 @@ public class configServos extends EasyOpMode {
     Shooter shooter;
 
     public static double positionHood = 0;
-
     public static double positionIntake = 0;
     public static double positionLimelight = 0;
     public static double positionTurret = 0.5;
+    public static double positionRamp = 0;
 
     @Override
     public void initialize() {
@@ -44,5 +44,6 @@ public class configServos extends EasyOpMode {
         limelight.setLimelightPosition(positionLimelight);
         turret.configurePosition(positionTurret);
         shooter.configurePos(positionHood);
+        intake.setRampZero(positionRamp);
     }
 }

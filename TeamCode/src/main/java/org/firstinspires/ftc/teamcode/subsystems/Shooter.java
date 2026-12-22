@@ -52,7 +52,7 @@ public class Shooter {
         shooterGroup = new EasyMotorGroup(shooter_UP, shooter2_DOWN)
                 .setEncoderStrategy(EasyMotorGroup.EncoderStrategy.LEADER_ONLY)
                 .reverse()
-                .setEncoderReversed(false) //talvez o pid esteja invertido: target rpm 3500 e o rpm sendo negativo. Resultado: rpm indo ao infinito. EncoderReverse inverte a leitura de - para +.
+                .setEncoderReversed(false)
                 .setLeaderMotor(1)
                 .setVelocityPIDF(pidfCoefficients)
                 .setVelocityFF(ffController)
@@ -70,24 +70,24 @@ public class Shooter {
         Hood_Table.add(60.0, 0);
         Hood_Table.add(55.0, 0);
         Hood_Table.add(50.0, 0.15);
-        Hood_Table.add(45.0, 0.3);
-        Hood_Table.add(40.0, 0.45);
-        Hood_Table.add(35.0, 0.5);
-        Hood_Table.add(30.0, 0.65);
+        Hood_Table.add(45.0, 0.2);
+        Hood_Table.add(40.0, 0.25);
+        Hood_Table.add(35.0, 0.3);
+        Hood_Table.add(30.0, 0.4);
         Hood_Table.createLUT();
 
     }
     private void RPM_Lut(){
-        shooterTable.add(90.0, 3950);
-        shooterTable.add(80.0, 3850);
-        shooterTable.add(70.0, 3700);
-        shooterTable.add(60.0, 3375);
-        shooterTable.add(55.0, 3350);
-        shooterTable.add(50.0, 3350);
-        shooterTable.add(45.0, 3300);
-        shooterTable.add(40.0, 3230);
-        shooterTable.add(35.0, 3220);
-        shooterTable.add(30.0, 3220);
+        shooterTable.add(90.0, 3900);
+        shooterTable.add(80.0, 3900);
+        shooterTable.add(70.0, 3800);
+        shooterTable.add(60.0, 3700);
+        shooterTable.add(55.0, 3600);
+        shooterTable.add(50.0, 3500);
+        shooterTable.add(45.0, 3450);
+        shooterTable.add(40.0, 3450);
+        shooterTable.add(35.0, 3450);
+        shooterTable.add(30.0, 3450);
         shooterTable.createLUT();
     }
     public void shoot(double distance) {
@@ -100,11 +100,8 @@ public class Shooter {
     }
 
     public void setRPM(double rpm) { shooterGroup.setRPM(rpm); }
-    //public double getRPM() { return shooterGroup.getRPM(); }
     public double getRPM() { return shooterGroup.getRPM(); }
-    //public double getPower() { return shooterGroup.getPower(); }
     public double getPower() { return shooterGroup.getPower(); }
-
     public double getTargetRPM() {
         return shooterGroup.getTargetRPM();
     }

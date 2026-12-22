@@ -24,8 +24,8 @@ public class Intake{
         motorIntake2 = new EasyMotor(hardwareMap, "INT2");
         Intake = new EasyMotorGroup(motorIntake1, motorIntake2); //vi que estavam -1, então declaramos todos como reverso.
         Ramp = new EasyServo(hardwareMap, "ramp_servo")
-                .addState("Cima", 0.15) //adicionamos estados abertos e fechados
-                .addState("Baixo", 0.93);
+                .addState("Cima", 0) //adicionamos estados abertos e fechados
+                .addState("Baixo", 0.82);
         feeder = new EasyServo(hardwareMap, "INTtrava")
                 .addState("Aberto", 0.51)
                 .addState("Fechado", 0);

@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.opModes;
 
-import static org.firstinspires.ftc.teamcode.subsystems.Constantes.ShooterCostants.RPMtest;
-
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -33,7 +31,7 @@ public class teleOP_Oficial extends EasyOpMode {
 
     public void initialize() {
         EasyLicense.setKey("ES1-eyJ2IjoxLCJ0ZWFtIjoyNjkxNCwiaWF0IjoxNzk1MTEwNTE0LCJleHAiOjE4MDI4ODY1MTR9.MEQCIDLtDFwgNfilqoklWH16cKSnjk1LpCdFoQ1tt9XfoxphAiBr6L-6C5Y64ReypxJM5QWEz5oQhEdC2AWl1IYqWgRUKA");
-        driver = new EasyGamepad(gamepad1).setToggle(EasyGamepad.Button.Y, true);
+        driver = new EasyGamepad(gamepad1);
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
@@ -44,7 +42,6 @@ public class teleOP_Oficial extends EasyOpMode {
         Robot.setAlliance(Robot.Alliance.RED);
         follower.setPose(poseFactory.of(0,0,0));
         follower.update();
-
     }
 
     @Override
@@ -52,29 +49,35 @@ public class teleOP_Oficial extends EasyOpMode {
         follower.update();
         driver.update();
 
+        // Posição
         Pose poseAtual = follower.pose();
-        String TargetCell = Robot.getClosestCell(poseAtual.x(), poseAtual.y()).toString();
         Point CellPos = Robot.getClosestCell(poseAtual.x(), poseAtual.y());
         double distance = Robot.distanceToCell(poseAtual.x(), poseAtual.y());
-        intake.setRampUp(driver.yToggle());
 
+        // Alvo e RPM atual do shooter
         double targetRPM = shooter.getTargetRPM();
         double currentRPM = shooter.getRPM();
 
         // Movimentação
         follower.manual(-driver.leftStickY(), -driver.leftStickX(), -driver.rightStickX());
 
-        // Lógica do Intake
+        // Lógica do Intake e automação da flower
         if (driver.b()) {
             intake.setAllPower(-1, -1);
-        } else if (driver.leftTrigger() > 0.1 || driver.rightTrigger() > 0.1) {
+        } else if (driver.leftTrigger() > 0.1 || driver.rightTrigger() > 0.1 || driver.yToggle()) {
+            if (driver.yToggle()) {
+                intake.setRampUp(false);
+            } else {
+                intake.setRampUp(true);
+            }
             if (driver.rightTrigger() > 0.1) {
                 intake.setFeederOpen(true);
             } else {
                 intake.setFeederOpen(false);
             }
-            intake.setAllPower(1, 1);
+            intake.setAllPower(1, 0.65);
         } else {
+            intake.setRampUp(true);
             intake.setAllPower(0, 0);
             intake.setFeederOpen(false);
         }
@@ -85,8 +88,14 @@ public class teleOP_Oficial extends EasyOpMode {
         // Turret
         turret.mirar(poseAtual, CellPos);
 
+        // Relocalização da flower de cima
+        if (driver.dpadUp()) {
+            follower.setPose(PoseFactory.degrees().of(35,123.5,90));
+        }
+
+        // Relocalização da flower de baixo
         if (driver.dpadDown()) {
-            follower.setPose(poseFactory.of(0, 30, 0));
+            follower.setPose(poseFactory.of(2, 31, 180));
         }
 
         telemetry.addLine("---- Robotech FTC TeleOp ----");
@@ -94,7 +103,6 @@ public class teleOP_Oficial extends EasyOpMode {
         telemetry.addData("Y", poseAtual.y());
         telemetry.addData("Heading", Math.toDegrees(poseAtual.heading()));
         telemetry.addData("Distance", distance);
-        telemetry.addData("Hive", TargetCell);
         telemetry.addLine("--------------------------------");
         telemetry.addData("Target RPM", targetRPM);
         telemetry.addData("Current RPM", currentRPM);

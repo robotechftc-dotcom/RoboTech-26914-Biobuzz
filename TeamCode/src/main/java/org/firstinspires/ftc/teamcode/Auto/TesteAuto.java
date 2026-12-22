@@ -17,7 +17,6 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -29,7 +28,6 @@ import org.firstinspires.ftc.teamcode.utils.Point;
 
 import dev.easyfamily.EasyStack.license.EasyLicense;
 import dev.easyfamily.EasyStack.opmode.EasyOpMode;
-import kotlinx.coroutines.Delay;
 
 @Autonomous
 public class TesteAuto extends EasyOpMode {
@@ -51,9 +49,9 @@ public class TesteAuto extends EasyOpMode {
     private final Pose flowerControl = poseFactory.of(22, 90, 270);
     private final Pose flowerUpOne = poseFactory.of(41, 119, 270);
     private final Pose flowerUpTwo = poseFactory.of(41, 110, 90);
-    private final Pose flowerUpCollect = poseFactory.of(41, 114, 90);
-    private final Pose flowerDownOne = poseFactory.of(19, 36, 180);
-    private final Pose flowerDownCollect = poseFactory.of(15, 37, 180);
+    private final Pose flowerUpCollect = poseFactory.of(41, 113, 90);
+    private final Pose flowerDownOne = poseFactory.of(20, 36, 180);
+    private final Pose flowerDownCollect = poseFactory.of(14, 36, 180);
     private final Pose verify = poseFactory.of(50, 6, 90);
     private final Pose maybe = poseFactory.of(55, 103, 100);
     private final Pose maybecontrol = poseFactory.of(55, 38, 90);
@@ -102,9 +100,8 @@ public class TesteAuto extends EasyOpMode {
         );
     }
 
-
     public Path path1() {
-        return Paths.line(start, garden).tangent().with(Constants.foresightConfig.maxPathSpeed.at(0.33));
+        return Paths.line(start, garden).tangent().with(Constants.foresightConfig.maxPathSpeed.at(0.35));
     }
     public Path path2() {
         return Paths.line(garden, gardenOut).linear(garden, gardenOut)
@@ -169,7 +166,10 @@ public class TesteAuto extends EasyOpMode {
                 follow(follower, path4()),
                 follow(follower, path5()),
                 waitMs(2000),
-                RampUp(),
+                IntakeOff(),
+                Shoot(),
+                waitMs(500),
+                UnShoot(),
                 IntakeOff(),
                 follow(follower, path6()),
                 waitMs(100),
@@ -178,6 +178,7 @@ public class TesteAuto extends EasyOpMode {
                 waitMs(500),
                 follow(follower, path7()),
                 waitMs(500),
+                RampUp(),
                 LimeUp(),
                 follow(follower, path8()),
                 waitMs(1000),
@@ -186,6 +187,7 @@ public class TesteAuto extends EasyOpMode {
                         sequential( // Caso TRUE (2º argumento)
                                 Shoot(),
                                 waitMs(700),
+                                IntakeOff(),
                                 UnShoot(),
                                 follow(follower, path9())
                         ),
@@ -231,7 +233,7 @@ public class TesteAuto extends EasyOpMode {
 
         double targetRPM = shooter.getTargetRPM();
         double currentRPM = shooter.getRPM();
-        //shooter.shoot(distance);
+        shooter.shoot(distance);
         turret.mirar(poseAtual, CellPos);
         lime.update();
 

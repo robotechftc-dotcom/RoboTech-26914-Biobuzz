@@ -10,8 +10,6 @@ import dev.easyfamily.EasyStack.hardware.Servo.EasyServo;
 public class Limelight {
     public EasyLimelight lime;
     public EasyServo limelight_servo;
-    String alliance = String.valueOf(Robot.getTargetAlliance());
-
     public Limelight(HardwareMap hardwareMap) {
         limelight_servo = new EasyServo(hardwareMap, "limelight_servo")
                 .addState("Hive", 0.74)
@@ -32,7 +30,7 @@ public class Limelight {
     }
 
     public boolean HasTag() {
-            for (int i = 30; i < 46; ) {
+            for (int i = 30; i < 46;) {
                 i++;
                 if (lime.hasTag(i)) {
                     return true;
